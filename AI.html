@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 	<meta charset="UTF-8">
 	<title>Botdim</title>
@@ -35,15 +35,121 @@
     </script>
     
 	<style>
+	:root {
+		color-scheme: light;
+		--chat-page: #f5f7fb;
+		--chat-surface: #ffffff;
+		--chat-text: #172238;
+		--chat-muted: #59677c;
+		--chat-accent: #087f72;
+		--chat-border: #dce4ee;
+	}
+	:root[data-theme="dark"] {
+		color-scheme: dark;
+		--chat-page: #0c1220;
+		--chat-surface: #151e2f;
+		--chat-text: #edf3fa;
+		--chat-muted: #a4b2c5;
+		--chat-accent: #45d6bd;
+		--chat-border: #29364a;
+	}
+	html, body {
+		height: 100%;
+		margin: 0;
+	}
 	body {
-		background: #dcdde0;
+		background: var(--chat-page);
+		color: var(--chat-text);
+		transition: background-color 180ms ease, color 180ms ease;
 	}
 	.bubble-container {
+		width: 100%;
+		max-width: none;
 		height: 100vh;
+		height: 100dvh;
+		background: var(--chat-page);
 	}
 	.bubble-container .input-wrap textarea {
 		margin: 0;
-		width: calc(100% - 30px);
+		width: calc(100% - 28px);
+		box-sizing: border-box;
+	}
+	.bubble-wrap {
+		right: 0;
+		padding: 18px 12px 78px;
+	}
+	.bubble,
+	.bubble-typing {
+		width: fit-content;
+		max-width: calc(100% - 24px);
+		box-sizing: border-box;
+		border: 1px solid var(--chat-border);
+		border-radius: 6px 16px 16px;
+		background: var(--chat-surface);
+		color: var(--chat-text);
+		box-shadow: 0 6px 18px rgba(20, 35, 54, .08);
+		overflow-wrap: anywhere;
+	}
+	.bubble.reply {
+		width: auto;
+		max-width: calc(100% - 12px);
+	}
+	.bubble-content {
+		display: block;
+		line-height: 1.55;
+		overflow-wrap: anywhere;
+	}
+	.bubble.reply .bubble-content {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		width: fit-content;
+		max-width: 100%;
+		gap: 8px;
+	}
+	.bubble.reply .bubble-content .bubble-button,
+	.bubble.history.reply .bubble-content .bubble-button {
+		float: none;
+		width: max-content !important;
+		max-width: 100%;
+		box-sizing: border-box;
+		margin: 0;
+		white-space: nowrap;
+		overflow-wrap: normal;
+		word-break: normal;
+		text-align: center;
+		border-radius: 16px;
+		background: var(--chat-accent);
+		color: #ffffff;
+	}
+	.bubble.reply:not(.bubble-picked) .bubble-content .bubble-button:hover {
+		background: var(--chat-accent);
+		filter: brightness(.9);
+	}
+	.bubble-container .input-wrap {
+		padding: 8px 10px;
+		border-top: 1px solid var(--chat-border);
+		background: var(--chat-page);
+	}
+	.bubble-container .input-wrap textarea {
+		margin: 0;
+		border: 1px solid var(--chat-border);
+		border-radius: 14px;
+		background: var(--chat-surface);
+		color: var(--chat-text);
+		box-shadow: none;
+	}
+	.bubble-container .input-wrap textarea::placeholder {
+		color: var(--chat-muted);
+	}
+	.bubble-container .input-wrap textarea:focus-visible {
+		outline: 2px solid var(--chat-accent);
+		outline-offset: 1px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		*, *::before, *::after {
+			transition-duration: .01ms !important;
+		}
 	}
 	</style>
 </head>
@@ -255,8 +361,8 @@ var convo = {
 
 
 
-  "waktu": { 
-    says: ["waktu sekarang : <div id='digital-clock'></div>" , "Selamat <div id='greet-time'></div", "mau tanya apa?"],
+  "waktu": {
+    says: ["Waktu sekarang:<br><span class='chat-date-time' data-locale='id'></span><br><span class='chat-greeting' data-locale='id'></span>", "Mau tanya apa?"],
     reply: [
       {
         question: "tentang dimas",
@@ -271,12 +377,6 @@ var convo = {
         answer: "beritahu"
       }
     ],
-    onShow: () => {
-    updateClockAndGreet(false);
-    // optional: realtime update tiap detik selama node ini aktif
-    if (window._waktuInterval) clearInterval(window._waktuInterval);
-    window._waktuInterval = setInterval(() => updateClockAndGreet(false), 1000);
-  }
   },
 
   "prosesemail": { 
@@ -316,8 +416,8 @@ var convo = {
     ]
   },
 
-  "time": { 
-    says: ["Time is now: <div id='digital-clock-eng'></div>" , "Good <div id='greet-time-eng'></div", "What do you want to ask?"],
+  "time": {
+    says: ["Time right now:<br><span class='chat-date-time' data-locale='en'></span><br><span class='chat-greeting' data-locale='en'></span>", "What do you want to ask?"],
     reply: [
     {
         question: "about dimas",
@@ -512,21 +612,13 @@ function formatNumber(n) {
     const hour = formatNumber(now.getHours());
     const minute = formatNumber(now.getMinutes());
 
-    if (isEng) {
-      return `${year}/${month}/${day} <br>Time is Now = ${hour}:${minute}`;
-    } else {
-      return `${year}/${month}/${day} <br>Jam = ${hour}:${minute}`;
-    }
+    return `${year}/${month}/${day} | ${hour}:${minute}`;
   }
 
   function updateClockAndGreet(isEng = false) {
-  const clockId = isEng ? "digital-clock-eng" : "digital-clock";
-  const greetId = isEng ? "greet-time-eng" : "greet-time";
-
-  // update clock
-  document.getElementById(clockId).innerHTML = getDateTime(isEng);
-
-  // update greet
+  const locale = isEng ? "en" : "id";
+  document.querySelectorAll(`.chat-date-time[data-locale="${locale}"]`)
+    .forEach(element => { element.textContent = getDateTime(isEng); });
   const hrs = new Date().getHours();
   let greet;
   if (isEng) {
@@ -538,38 +630,14 @@ function formatNumber(n) {
     else if (hrs < 17) greet = 'Sore';
     else greet = 'Malam';
   }
-  document.getElementById(greetId).innerHTML = greet + ' ^_^';
-}
-
-
-  function greetTime(isEng = false) {
-    const hrs = new Date().getHours();
-    let greet;
-    if (isEng) {
-      if (hrs < 12) greet = 'Morning';
-      else if (hrs < 17) greet = 'Afternoon';
-      else greet = 'Evening';
-      document.getElementById('greet-time-eng').innerHTML = greet + ' ^_^';
-    } else {
-      if (hrs < 12) greet = 'Pagi';
-      else if (hrs < 17) greet = 'Sore';
-      else greet = 'Malam';
-      document.getElementById('greet-time').innerHTML = greet + ' ^_^';
-    }
+  document.querySelectorAll(`.chat-greeting[data-locale="${locale}"]`)
+    .forEach(element => { element.textContent = `${isEng ? "Good" : "Selamat"} ${greet} ^_^`; });
   }
 
   setInterval(() => {
-    document.getElementById("digital-clock").innerHTML = getDateTime();
-    greetTime();
+    updateClockAndGreet(false);
+    updateClockAndGreet(true);
   }, 1000);
-
-  // setInterval(() => {
-  //   document.getElementById("digital-clock-eng").innerHTML = getDateTime(true);
-  //   greetTime(true);
-  // }, 1000);
-
-
- 
 
     // kirim pesan manual indo
     kirimPesan = function(){
