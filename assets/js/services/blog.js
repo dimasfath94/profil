@@ -86,10 +86,10 @@ async function loadBlogPosts(page = 1) {
         });
         // Tambahkan tombol Pagination di bawah
         const paginationHTML = `
-            <div class="col-sm-12 text-center" style="margin-top: 20px;">
-                <button id="prevBtn" ${currentPage === 1 ? 'disabled' : ''}>Prev</button>
-                <span style="margin: 0 15px;">Page ${currentPage}</span>
-                <button id="nextBtn" ${posts.length < 3 ? 'disabled' : ''}>Next</button>
+            <div class="col-sm-12 text-center blog-pagination" aria-label="Blog pages">
+                <button id="prevBtn" type="button" aria-label="Previous page" ${currentPage === 1 ? 'disabled' : ''}>Prev</button>
+                <span class="blog-pagination-status" aria-live="polite">Page ${currentPage}</span>
+                <button id="nextBtn" type="button" aria-label="Next page" ${posts.length < 3 ? 'disabled' : ''}>Next</button>
             </div>
         `;
         container.insertAdjacentHTML('beforeend', paginationHTML);

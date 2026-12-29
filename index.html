@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
     
 <head>
         <title>Profile - Dimas Fathulyaqin </title>
@@ -17,7 +17,7 @@
         <link rel="shortcut icon" sizes="114x114" href="assets/images/Profile-ICon.png">
         
         <!-- Google Font-->
-        <link href="http://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
         <!-- Font Awesome -->
         <link rel="stylesheet" href="assets/icons/font-awesome-4.7.0/css/font-awesome.min.css">
         <!-- Bootstrap CSS -->
@@ -32,6 +32,7 @@
         <!-- Custom CSS-->
         <link rel="stylesheet" href="assets/css/styles.css">
         <link rel="stylesheet" href="assets/css/responsive.css">
+        <link rel="stylesheet" href="assets/css/modern-theme.css">
         
         <!-- Colors -->
         <link rel="alternate stylesheet" href="assets/css/colors/blue.css" title="blue">
@@ -45,16 +46,21 @@
 
         
     </head>
-    <body class="dark-vertion black-bg">
+    <body class="black-bg">
 
 
           <!-- buat chatbot -->         
           <div style='float: left;'> 
            <!-- <script src="assets/component/df-btn.js" id="df-btn" project="dialogflow-web-v2" width="320px" height="400px" openText="Chat" closeText="Close" logo="assets/logo.svg" logoDark="assets/logo_dark.svg"> -->
-            <script src="assets/component/df-btn.js" id="df-btn" project="dialogflow-web-v2" width="320px" height="400px" closeText="Close" logo="assets/logo.svg" logoDark="assets/logo_dark.svg"> 
+            <script src="assets/component/df-btn.js" id="df-btn" project="dialogflow-web-v2" width="320px" height="400px" openText="Chat" closeText="Close" logo="assets/logo.svg" logoDark="assets/logo_dark.svg">
 	        </script>             
         </div>         
         <!-- end chatbot -->  
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <i class="fa fa-moon-o" aria-hidden="true"></i>
+            <span>Dark mode</span>
+        </button>
         
         <!-- Start Loader -->
         <!-- <div class="section-loader">
@@ -75,7 +81,7 @@
             <div class="container">
                 <div class="row">
                     <nav class="navbar navbar-expand-lg mh-nav nav-btn">
-                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <button class="navbar-toggler" type="button" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Open navigation">
                             <span class="navbar-toggler-icon icon"></span>
                         </button>
                     
@@ -89,10 +95,13 @@
                                 </li>
                                 <li class="nav-item">
                                    <a class="nav-link" href="#mh-skills">Skills</a>
-                                </li>                                
+                                </li>
+                                <li class="nav-item">
+                                   <a class="nav-link" href="#mh-education">Education</a>
+                                </li>
                                 <li class="nav-item">
                                    <a class="nav-link" href="#mh-experience">Experiences</a>
-                                </li>                                
+                                </li>
                                 <li class="nav-item">
                                     <a class="nav-link" href="#mh-portfolio">Portfolio</a>
                                 </li>  
@@ -572,101 +581,113 @@
         
         <!--
         ===================
-           EXPERIENCES
+           EDUCATION
+        ===================
+        -->
+        <section class="mh-experince image-bg featured-img-one" id="mh-education">
+            <div class="img-color-overlay">
+                <div class="container">
+                    <div class="row section-separator">
+                        <div class="col-sm-12">
+                            <div class="mh-education">
+                                <h3 class="wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.2s">Education</h3>
+                                <div class="mh-education-deatils">
+                                    <div class="mh-education-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.3s">
+                                        <h4>Universitas (University) <br> <a href="#">Universitas Nasional</a></h4>
+                                        <div class="mh-eduyear">Jakarta</div>
+                                        <div class="mh-eduyear">2018-2021</div>
+                                        <p>Information System degree or IT</p>
+                                    </div>
+                                    <div class="mh-education-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.3s">
+                                        <h4>Sekolah Menengah Akhir (Senior High School) <br> <a href="#">SMA Muhammadiyah 3</a></h4>
+                                        <div class="mh-eduyear">Jakarta</div>
+                                        <div class="mh-eduyear">2010-2013</div>
+                                        <p>Has attended senior high school for 3 years</p>
+                                    </div>
+                                    <div class="mh-education-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.5s">
+                                        <h4>Sekolah Menengah Pertama (Junior High School) <br> <a href="#">SMP Triguna</a></h4>
+                                        <div class="mh-eduyear">Jakarta</div>
+                                        <div class="mh-eduyear">2006-2010</div>
+                                        <p>Has attended junior high school for 3 years</p>
+                                    </div>
+                                    <div class="mh-education-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.6s">
+                                        <h4>Sekolah Dasar (Primary School) <br> <a href="#">SDI Al Azhar</a></h4>
+                                        <div class="mh-eduyear">Jakarta</div>
+                                        <div class="mh-eduyear">2001-2006</div>
+                                        <p>Attended primary school education for 6 years</p>
+                                    </div>
+                                </div>
+                                <nav class="section-pagination" data-pagination="education" aria-label="Education pages" hidden>
+                                    <button class="page-button" type="button" data-page-action="prev" disabled>Previous</button>
+                                    <span class="page-status" aria-live="polite"></span>
+                                    <button class="page-button" type="button" data-page-action="next" disabled>Next</button>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--
+        ===================
+           WORK EXPERIENCE
         ===================
         -->
         <section class="mh-experince image-bg featured-img-one" id="mh-experience">
             <div class="img-color-overlay">
                 <div class="container">
                     <div class="row section-separator">
-                        <div class="col-sm-12 col-md-6">
-                            <div class="mh-education">
-                                <h3 class="wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.2s">Education</h3>
-                                <div class="mh-education-deatils">
-                                     <!-- Education Institutes-->
-                                     <div class="mh-education-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.3s">
-                                       <h4>Universitas (University) <br> <a href="#">Universitas Nasional</a></h4>
-					     <div class="mh-eduyear">Jakarta</div>
-                                       <div class="mh-eduyear">2018-2021</div>
-                                       <p>Information System degree or IT</p>
-                                   </div> 
-                                    <!-- Education Institutes-->
-                                    <div class="mh-education-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.3s">
-                                        <h4>Sekolah Menengah Akhir (Senior High School) <br> <a href="#">SMA Muhammadiyah 3</a></h4>
-					    <div class="mh-eduyear">Jakarta</div>
-                                        <div class="mh-eduyear">2010-2013</div>
-                                        <p>Has attended senior high school for 3 years</p>
-                                    </div>                                
-                                    <!-- Education Institutes-->
-                                    <div class="mh-education-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.5s">
-                                        <h4>Sekolah Menengah Pertama (Junior High School) <br> <a href="#">SMP Triguna</a></h4>
-					    <div class="mh-eduyear">Jakarta</div>
-                                        <div class="mh-eduyear">2006-2010</div>
-                                        <p>Has attended junior high school for 3 years </p>
-                                    </div>                                
-                                    <!-- Education Institutes-->
-                                    <div class="mh-education-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.6s">
-                                        <h4>Sekolah Dasar (Primary School) <br> <a href="#">SDI Al Azhar</a></h4>
-					    <div class="mh-eduyear">Jakarta</div>
-                                        <div class="mh-eduyear">2001-2006</div>
-                                        <p>Attended primary school education for 6 years </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 col-md-6">
+                        <div class="col-sm-12">
                             <div class="mh-work">
-                                 <h3>Work Experience</h3>
-                                <div class="mh-experience-deatils">                             
-                                    <!-- Education Institutes-->
+                                <h3>Work Experience</h3>
+                                <div class="mh-experience-deatils">
                                     <div class="mh-work-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.6s">
                                         <h4>Web Developer <br> <a href="https://www.dprojakarta.com/" target="_blank">PT. Dian Permata Omega</a></h4>
-					<div class="mh-eduyear">Jakarta</div>
+                                        <div class="mh-eduyear">Jakarta</div>
                                         <div class="mh-eduyear">September 2020 - December 2020</div>
                                         <span>Responsibility :</span>
                                         <ul class="work-responsibility">
                                             <li><i class="fa fa-circle"></i>Build Website Interface</li>
                                             <li><i class="fa fa-circle"></i>Maintenance website for every division</li>
                                         </ul>
-                                    </div> 
-					
-				    <!-- Education Institutes-->
+                                    </div>
                                     <div class="mh-work-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.6s">
-                                        <h4>System Analyst <br>NTT.Ltd</a></h4>
-					<div class="mh-eduyear">Jakarta</div>
+                                        <h4>System Analyst <br>NTT.Ltd</h4>
+                                        <div class="mh-eduyear">Jakarta</div>
                                         <div class="mh-eduyear">September 2021 - December 2021</div>
                                         <span>Responsibility :</span>
                                         <ul class="work-responsibility">
                                             <li><i class="fa fa-circle"></i>Making domain model with iconix method</li>
-					    <li><i class="fa fa-circle"></i>Making robust analysis with iconix method</li>
-					    <li><i class="fa fa-circle"></i>Making sequence diagram with iconix method</li>
-					    <li><i class="fa fa-circle"></i>Write Technical Specification Document (TSD)</li>
+                                            <li><i class="fa fa-circle"></i>Making robust analysis with iconix method</li>
+                                            <li><i class="fa fa-circle"></i>Making sequence diagram with iconix method</li>
+                                            <li><i class="fa fa-circle"></i>Write Technical Specification Document (TSD)</li>
                                         </ul>
                                     </div>
-				    
-				    <!-- Education Institutes-->
                                     <div class="mh-work-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.6s">
-                                        <h4>Backend Developer <br>NTT.Ltd</a></h4>
-					<div class="mh-eduyear">Jakarta</div>
+                                        <h4>Backend Developer <br>NTT.Ltd</h4>
+                                        <div class="mh-eduyear">Jakarta</div>
                                         <div class="mh-eduyear">January 2022 - June 2022</div>
                                         <span>Responsibility :</span>
                                         <ul class="work-responsibility">
                                             <li><i class="fa fa-circle"></i>Building and support Integrated Core System for Lembaga Penjamin Simpanan Project</li>
                                         </ul>
                                     </div>
-				
-				    <!-- Education Institutes-->
                                     <div class="mh-work-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.6s">
-                                        <h4>Fullstack Developer <br>PT. Logika Satu Visi</a></h4>
-					<div class="mh-eduyear">Tangerang</div>
+                                        <h4>Fullstack Developer <br>PT. Logika Satu Visi</h4>
+                                        <div class="mh-eduyear">Tangerang</div>
                                         <div class="mh-eduyear">June 2022</div>
                                         <span>Responsibility :</span>
                                         <ul class="work-responsibility">
                                             <li><i class="fa fa-circle"></i>HPS Pertamina GOWES Project</li>
                                         </ul>
                                     </div>
-                                  
                                 </div>
+                                <nav class="section-pagination" data-pagination="experience" aria-label="Work experience pages" hidden>
+                                    <button class="page-button" type="button" data-page-action="prev" disabled>Previous</button>
+                                    <span class="page-status" aria-live="polite"></span>
+                                    <button class="page-button" type="button" data-page-action="next" disabled>Next</button>
+                                </nav>
                             </div>
                         </div>
                     </div>
@@ -1029,7 +1050,7 @@
            FOOTER 3
         ===================
         -->
-        <footer class="mh-footer mh-footer-3">
+        <footer class="mh-footer mh-footer-3" id="mh-contact">
             <div class="container-fluid">
                 <div class="row section-separator">
                     <div class="col-sm-12 section-title wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.2s">
@@ -1136,6 +1157,7 @@
     -->
     
     <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="assets/js/theme.js"></script>
     <script type="module" src="assets/js/app.js"></script>
     
     <!-- jQuery -->

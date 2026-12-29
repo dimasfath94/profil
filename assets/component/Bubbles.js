@@ -104,7 +104,6 @@ function Bubbles(container, self, options) {
     })
     container.appendChild(inputWrap)
     bubbleWrap.style.paddingBottom = "100px"
-    inputText.focus()
   }
   inputCallbackFn ? this.typeInput(inputCallbackFn) : false
 
@@ -259,8 +258,7 @@ function Bubbles(container, self, options) {
     }, wait - animationTime * 2)
     bubbleQueue = setTimeout(function() {
       bubble.classList.remove("imagine")
-      var bubbleWidthCalc = bubbleContent.offsetWidth + widerBy + "px"
-      bubble.style.width = reply == "" ? bubbleWidthCalc : ""
+      bubble.style.width = reply == "" ? "fit-content" : ""
       bubble.style.width = say.includes("<img src=")
         ? "50%"
         : bubble.style.width

@@ -1,6 +1,79 @@
 import PortfolioService from './services/portfolio-services.js';
 import ProfilImageService from './services/profilimage-service.js';
 
+const experienceMonthNames = [
+    'january', 'february', 'march', 'april', 'may', 'june',
+    'july', 'august', 'september', 'october', 'november', 'december'
+];
+
+function parseExperiencePeriod(period) {
+    const normalized = String(period || '').toLowerCase().replace(/[.,]/g, ' ');
+    const isCurrent = /\b(now|present|current|currently|sekarang)\b/.test(normalized);
+    const monthYearMatches = [...normalized.matchAll(/([a-z]+)\s+(\d{4})/g)];
+    let dates = monthYearMatches.map(([, month, year]) => {
+        const monthIndex = experienceMonthNames.findIndex(name => name.startsWith(month));
+        return Number(year) * 12 + Math.max(monthIndex, 0);
+    });
+
+    if (dates.length === 0) {
+        dates = [...normalized.matchAll(/\b(?:19|20)\d{2}\b/g)].map(([year]) => Number(year) * 12);
+    }
+
+    if (dates.length === 0) {
+        return { start: Number.NEGATIVE_INFINITY, end: isCurrent ? Number.POSITIVE_INFINITY : Number.NEGATIVE_INFINITY };
+    }
+
+    return {
+        start: dates[0],
+        end: isCurrent ? Number.POSITIVE_INFINITY : dates[dates.length - 1]
+    };
+}
+
+function compareExperiencePeriods(first, second) {
+    const firstPeriod = parseExperiencePeriod(first.bulantahun);
+    const secondPeriod = parseExperiencePeriod(second.bulantahun);
+    return (secondPeriod.end - firstPeriod.end) || (secondPeriod.start - firstPeriod.start) || 0;
+}
+
+function setupSectionPagination(containerSelector, paginationSelector, pageSize = 3) {
+    const container = document.querySelector(containerSelector);
+    const pagination = document.querySelector(paginationSelector);
+    if (!container || !pagination || pagination.dataset.initialized === 'true') return;
+
+    const cards = Array.from(container.children);
+    const pageCount = Math.ceil(cards.length / pageSize);
+    const previousButton = pagination.querySelector('[data-page-action="prev"]');
+    const nextButton = pagination.querySelector('[data-page-action="next"]');
+    const status = pagination.querySelector('.page-status');
+    if (!previousButton || !nextButton || !status) return;
+
+    let currentPage = 0;
+    const showPage = (page) => {
+        currentPage = page;
+        cards.forEach((card, index) => {
+            const isVisible = Math.floor(index / pageSize) === currentPage;
+            card.hidden = !isVisible;
+            if (isVisible && index >= pageSize) {
+                card.classList.remove('wow', 'fadeInUp');
+                card.style.visibility = '';
+            }
+        });
+        previousButton.disabled = currentPage === 0;
+        nextButton.disabled = currentPage >= pageCount - 1;
+        status.textContent = pageCount > 0 ? `Page ${currentPage + 1} of ${pageCount}` : '';
+        pagination.hidden = pageCount < 2;
+    };
+
+    previousButton.addEventListener('click', () => {
+        if (currentPage > 0) showPage(currentPage - 1);
+    });
+    nextButton.addEventListener('click', () => {
+        if (currentPage < pageCount - 1) showPage(currentPage + 1);
+    });
+    pagination.dataset.initialized = 'true';
+    showPage(0);
+}
+
 async function initPortfolio() {
     try {
         console.log("Menghubungi API Rust untuk mengambil data...");
@@ -242,10 +315,7 @@ async function initPortfolio() {
         renderSection(
             '.mh-experience-deatils', 
             workData, 
-            (a, b) => {
-                const getYear = (str) => parseInt(str.trim().slice(-4));
-                return getYear(b.bulantahun) - getYear(a.bulantahun);
-            },
+            compareExperiencePeriods,
             (work, index) => `
                 <div class="mh-work-item dark-bg wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="${0.3 + (index * 0.1)}s">
                     <h4>${work.role} <br> <a href="${work.urlinstansi || '#'}" target="_blank">${work.namaperusahaan}</a></h4>
@@ -260,6 +330,9 @@ async function initPortfolio() {
                 </div>
             `
         );
+
+        setupSectionPagination('.mh-education-deatils', '[data-pagination="education"]');
+        setupSectionPagination('.mh-experience-deatils', '[data-pagination="experience"]', 6);
         
 
 
@@ -301,6 +374,8 @@ async function initPortfolio() {
         document.body.appendChild(customScript);
 
     } catch (error) {
+        setupSectionPagination('.mh-education-deatils', '[data-pagination="education"]');
+        setupSectionPagination('.mh-experience-deatils', '[data-pagination="experience"]', 6);
         console.error("Terjadi error saat memuat data portofolio:", error);
     }
 }
